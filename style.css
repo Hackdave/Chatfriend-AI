@@ -299,3 +299,30 @@ button:hover {
     padding: 0 16px;
   }
 }
+.avatar-stage {
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.avatar-stage img {
+  width: 190px;
+  max-width: 65%;
+  border-radius: 20px;
+  animation: breathing 3s infinite ease-in-out;
+  box-shadow: 0 0 25px #35d07f66;
+}
+
+#voiceStatus {
+  color: #35d07f;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+@keyframes breathing {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
