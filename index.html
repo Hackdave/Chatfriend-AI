@@ -2,62 +2,365 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChatFriend IA</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatFriend IA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #102b36, #02070c 65%);
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+body::before {
+    content: "GHOSTX";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(65px, 18vw, 180px);
+    font-weight: 900;
+    letter-spacing: 10px;
+    color: rgba(0, 255, 140, 0.045);
+    z-index: -1;
+    white-space: nowrap;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 650px;
+    background: rgba(5, 17, 24, 0.92);
+    border: 1px solid #00e68a;
+    border-radius: 25px;
+    padding: 22px;
+    box-shadow: 0 0 30px rgba(0, 255, 140, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #164c40;
+    padding-bottom: 15px;
+}
+
+header h2 {
+    color: #00ff9d;
+    font-size: 22px;
+}
+
+.online {
+    color: #00ff9d;
+    font-size: 12px;
+}
+
+.avatar {
+    width: 175px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #00ff9d;
+    margin: 25px 0 12px;
+    box-shadow: 0 0 25px #00d989;
+    animation: breathe 3s infinite ease-in-out;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+h3 {
+    color: #00ff9d;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #9bbab1;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+#status {
+    color: #00ff9d;
+    font-size: 13px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+#messages {
+    width: 100%;
+    height: 190px;
+    overflow-y: auto;
+    background: #07141b;
+    border: 1px solid #164c40;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 18px;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #073e32;
+    border: 1px solid #00a86b;
+}
+
+.ai {
+    background: #102633;
+    border: 1px solid #167c80;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 50px;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#micButton {
+    background: #00e68a;
+    color: #00140d;
+    box-shadow: 0 0 18px rgba(0, 255, 140, 0.4);
+}
+
+#stopButton {
+    background: #17303a;
+    color: white;
+    border: 1px solid #00a88a;
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+footer {
+    color: #66877e;
+    font-size: 11px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+</style>
 </head>
 
 <body>
 
-  <div class="ghostx-background">GHOSTX</div>
+<div class="container">
 
-  <header class="topbar">
-    <div class="logo">ChatFriend <span>IA</span></div>
-    <div class="online"><span></span> Online</div>
-  </header>
+    <header>
+        <h2>ChatFriend IA</h2>
+        <span class="online">● Online</span>
+    </header>
 
-  <main class="container">
-
-    <section class="welcome">
-      <p class="tag">VOTRE ASSISTANT INTELLIGENT</p>
-      <h1>Parlons avec ChatFriend IA</h1>
-      <p class="description">
-        Zanmi dijital ou pou aprann, kreye ak dekouvri.
-      </p>
-    </section>
-
-    <section class="avatar-box">
-      <img
-        src="images/avatar-chatfriend.png"
+    <img
+        src="avatar-chatfriend.png"
         alt="Avatar ChatFriend IA"
         class="avatar"
-      >
-      <h2>ChatFriend IA</h2>
-      <p id="status">Je suis prêt à vous écouter !</p>
-    </section>
+    >
 
-    <section class="chat-box">
-      <div class="messages" id="messages">
+    <h3>ChatFriend</h3>
+    <p class="subtitle">Zanmi dijital ou pou aprann, kreye ak dekouvri.</p>
+
+    <div id="status">Mwen pare pou m pale avèk ou.</div>
+
+    <div id="messages">
         <div class="message ai">
-          Bonjour ! Je suis ChatFriend IA.
-          Appuie sur le microphone pour commencer.
+            Bonjou! Mwen se ChatFriend IA. Kijan mwen ka ede ou jodi a?
         </div>
-      </div>
+    </div>
 
-      <div class="controls">
-        <button id="micButton">🎤 Parler</button>
-        <button id="stopButton">■ Arrêter</button>
-      </div>
-    </section>
+    <div class="controls">
+        <button id="micButton">🎤 Pale</button>
+        <button id="stopButton">⏹ Sispann</button>
+    </div>
 
-    <footer>
-      ChatFriend IA © 2026
-      <p>Powered by GHOSTX</p>
-    </footer>
+    <footer>CHATFRIEND IA • GHOSTX TECHNOLOGY</footer>
 
-  </main>
+</div>
+
+<script>
+const API_URL = "https://chatfriend-backend.onrender.com/api/chat";
+
+const micButton = document.getElementById("micButton");
+const stopButton = document.getElementById("stopButton");
+const statusText = document.getElementById("status");
+const messages = document.getElementById("messages");
+
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition;
+let isListening = false;
+
+function addMessage(text, sender) {
+    const message = document.createElement("div");
+    message.className = "message " + sender;
+    message.textContent = text;
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function speak(text) {
+    if (!("speechSynthesis" in window)) {
+        statusText.textContent = "Vwa pa disponib sou navigatè sa a.";
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "fr-FR";
+    speech.rate = 1;
+    speech.pitch = 1;
+
+    speech.onstart = () => {
+        statusText.textContent = "ChatFriend ap pale...";
+    };
+
+    speech.onend = () => {
+        statusText.textContent = "Mwen pare pou m koute ou.";
+    };
+
+    window.speechSynthesis.speak(speech);
+}
+
+async function askChatFriend(text) {
+    statusText.textContent = "ChatFriend ap reflechi...";
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: text
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Erreur serveur : " + response.status);
+        }
+
+        const data = await response.json();
+
+        const answer =
+            data.reply ||
+            data.response ||
+            data.answer ||
+            data.message;
+
+        if (typeof answer !== "string" || !answer.trim()) {
+            throw new Error("Format de réponse inattendu du serveur.");
+        }
+
+        addMessage(answer, "ai");
+        speak(answer);
+
+    } catch (error) {
+        console.error(error);
+        const errorMessage =
+            "Mwen pa rive konekte ak sèvè a. Tanpri verifye koneksyon an.";
+        addMessage(errorMessage, "ai");
+        statusText.textContent = "Pwoblèm koneksyon.";
+    }
+}
+
+if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = "fr-FR";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+        isListening = true;
+        statusText.textContent = "M ap koute ou...";
+        micButton.textContent = "🎙️ M ap koute";
+    };
+
+    recognition.onresult = (event) => {
+        const text = event.results[0][0].transcript;
+
+        addMessage(text, "user");
+        askChatFriend(text);
+    };
+
+    recognition.onerror = (event) => {
+        statusText.textContent =
+            "Mikwo a rankontre yon pwoblèm: " + event.error;
+    };
+
+    recognition.onend = () => {
+        isListening = false;
+        micButton.textContent = "🎤 Pale";
+    };
+
+} else {
+    micButton.disabled = true;
+    statusText.textContent =
+        "Rekonesans vokal pa disponib nan navigatè sa a.";
+}
+
+micButton.addEventListener("click", () => {
+    if (!recognition) return;
+
+    if (isListening) {
+        recognition.stop();
+    } else {
+        try {
+            window.speechSynthesis.cancel();
+            recognition.start();
+        } catch (error) {
+            statusText.textContent =
+                "Pa kapab aktive mikwo a. Eseye ankò.";
+        }
+    }
+});
+
+stopButton.addEventListener("click", () => {
+    if (recognition && isListening) {
+        recognition.stop();
+    }
+
+    window.speechSynthesis.cancel();
+    statusText.textContent = "Konvèsasyon vokal la kanpe.";
+});
+</script>
 
 </body>
 </html>
