@@ -1,89 +1,159 @@
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
+  min-height: 100vh;
   background: #050b12;
   color: white;
   font-family: Arial, sans-serif;
-  min-height: 100vh;
-  text-align: center;
+  overflow-x: hidden;
+  position: relative;
 }
 
-header {
-  padding: 18px;
-  color: #35d07f;
-  font-size: 23px;
-  font-weight: bold;
+.ghostx-background {
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(65px, 18vw, 170px);
+  font-weight: 900;
+  letter-spacing: 8px;
+  color: rgba(53, 208, 127, 0.045);
+  white-space: nowrap;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.topbar {
+  height: 70px;
+  padding: 0 22px;
+  background: rgba(7, 19, 27, 0.95);
   border-bottom: 1px solid #174c3b;
-  background: #07131b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
 }
 
-header span {
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #35d07f;
+}
+
+.logo span {
   color: white;
 }
 
+.online {
+  color: #35d07f;
+  font-size: 13px;
+}
+
+.online span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #35d07f;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
 .container {
-  padding: 20px 15px;
-  max-width: 600px;
+  width: 100%;
+  max-width: 750px;
+  padding: 25px 18px;
   margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.tag {
+  color: #35d07f;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(24px, 6vw, 36px);
+  margin-bottom: 12px;
+}
+
+.description {
+  color: #aabbb5;
+  line-height: 1.6;
+  font-size: 14px;
 }
 
 .avatar-box {
-  margin: 20px auto;
-  padding: 15px;
-  border: 1px solid #35d07f;
-  border-radius: 20px;
-  background: radial-gradient(circle, #123b35, #07111d 75%);
-  box-shadow: 0 0 25px #35d07f44;
+  text-align: center;
+  padding: 25px 15px;
+  border: 1px solid #258a59;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(18, 59, 53, 0.85),
+    rgba(7, 17, 29, 0.95)
+  );
+  box-shadow: 0 0 25px #35d07f22;
 }
 
 .avatar {
-  width: 230px;
-  max-width: 85%;
-  border-radius: 15px;
+  display: block;
+  width: 210px;
+  max-width: 80%;
+  margin: auto;
+  border-radius: 18px;
+  box-shadow: 0 0 25px #35d07f55;
   animation: breathe 3s infinite ease-in-out;
-  box-shadow: 0 0 25px #35d07f66;
 }
 
 @keyframes breathe {
-  0%, 100% {
-    transform: scale(1);
-  }
   50% {
     transform: scale(1.035);
   }
 }
 
+.avatar-box h2 {
+  color: #35d07f;
+  margin-top: 18px;
+}
+
 #status {
-  color: #35d07f;
-  margin-top: 15px;
-  font-size: 14px;
-}
-
-h2 {
-  color: #35d07f;
-}
-
-.description {
   color: #b9c9c5;
+  margin-top: 9px;
   font-size: 14px;
-  line-height: 1.6;
+}
+
+.chat-box {
+  margin-top: 22px;
+  padding: 15px;
+  border: 1px solid #174c3b;
+  border-radius: 18px;
+  background: rgba(8, 17, 24, 0.94);
 }
 
 .messages {
-  text-align: left;
-  margin: 20px 0;
-  max-height: 220px;
+  max-height: 240px;
   overflow-y: auto;
+  text-align: left;
 }
 
 .message {
-  padding: 12px;
+  padding: 13px;
   margin: 10px 0;
-  border-radius: 12px;
+  border-radius: 13px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -95,14 +165,22 @@ h2 {
 
 .user {
   background: #12365a;
-  margin-left: 30px;
+  margin-left: 25px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 button {
   border: none;
   border-radius: 30px;
-  padding: 15px 25px;
-  font-size: 16px;
+  padding: 14px 23px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -110,29 +188,38 @@ button {
 #micButton {
   background: #35d07f;
   color: #06140c;
-  box-shadow: 0 0 20px #35d07f66;
+  box-shadow: 0 0 15px #35d07f44;
 }
 
 #micButton.listening {
   background: #ff5757;
   color: white;
-  animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-  50% {
-    box-shadow: 0 0 25px #ff5757;
-  }
 }
 
 #stopButton {
   background: #263743;
   color: white;
-  margin-left: 8px;
 }
 
-.footer {
+footer {
+  text-align: center;
   color: #71877e;
   font-size: 12px;
-  margin: 25px 0;
+  margin-top: 30px;
+  padding-bottom: 20px;
+  line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 0 14px;
+  }
+
+  .container {
+    padding: 22px 13px;
+  }
+
+  .avatar {
+    width: 190px;
+  }
 }
