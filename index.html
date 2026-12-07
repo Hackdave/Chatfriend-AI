@@ -2,61 +2,62 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChatFriend IA</title>
-
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatFriend IA</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<header>
-  ChatFriend <span>IA</span>
-</header>
+  <div class="ghostx-background">GHOSTX</div>
 
-<div class="container">
+  <header class="topbar">
+    <div class="logo">ChatFriend <span>IA</span></div>
+    <div class="online"><span></span> Online</div>
+  </header>
 
-  <h2>Ton assistant intelligent</h2>
+  <main class="container">
 
-  <p class="description">
-    Zanmi dijital ou pou aprann, kreye ak dekouvri.
-    Parle avec ChatFriend IA !
-  </p>
+    <section class="welcome">
+      <p class="tag">VOTRE ASSISTANT INTELLIGENT</p>
+      <h1>Parlons avec ChatFriend IA</h1>
+      <p class="description">
+        Zanmi dijital ou pou aprann, kreye ak dekouvri.
+      </p>
+    </section>
 
-  <div class="avatar-box">
+    <section class="avatar-box">
+      <img
+        src="images/avatar-chatfriend.png"
+        alt="Avatar ChatFriend IA"
+        class="avatar"
+      >
+      <h2>ChatFriend IA</h2>
+      <p id="status">Je suis prêt à vous écouter !</p>
+    </section>
 
-    <img
-      src="images/avatar-chatfriend.png"
-      alt="Avatar ChatFriend IA"
-      class="avatar"
-    >
+    <section class="chat-box">
+      <div class="messages" id="messages">
+        <div class="message ai">
+          Bonjour ! Je suis ChatFriend IA.
+          Appuie sur le microphone pour commencer.
+        </div>
+      </div>
 
-    <p id="status">ChatFriend IA est prêt !</p>
+      <div class="controls">
+        <button id="micButton">🎤 Parler</button>
+        <button id="stopButton">■ Arrêter</button>
+      </div>
+    </section>
 
-  </div>
+    <footer>
+      ChatFriend IA © 2026
+      <p>Powered by GHOSTX</p>
+    </footer>
 
-  <div class="messages" id="messages">
-    <div class="message ai">
-      Bonjour ! Je suis ChatFriend IA.
-      Appuie sur le microphone pour commencer notre conversation.
-    </div>
-  </div>
-
-  <button id="micButton">
-    🎤 Parler
-  </button>
-
-  <button id="stopButton">
-    ■ Arrêter
-  </button>
-
-  <p class="footer">
-    ChatFriend IA • Apprendre • Créer • Découvrir
-  </p>
-
-</div>
+  </main>
 
 </body>
 </html>
